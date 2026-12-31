@@ -13,6 +13,15 @@
 
 <br/>
 
+<img src="docs/resso_player_preview.jpg" alt="RessoChord Feed Player Preview" width="320" />
+
+### What's New in RessoChord
+- **Resso-Style Vertical Feed Player (`RessoPlayerScreen`)**: Swipe up/down through your queue with smooth `VerticalPager` transitions, full-bleed artwork, inline synced lyrics (tap to seek), and a right-side action rail (Like, Shuffle, Repeat, Queue, More).
+- **Settings Toggle**: Switch anytime between BitChord's default player and **Resso-style feed player** under **Settings → Appearance**.
+- **RessoChord Branding**: Blended RessoChord logo ([Logo.png](Logo.png)) and adaptive launcher icon.
+
+<br/>
+
 [![Latest release](https://img.shields.io/github/v/release/TeamBitChord/BitChord?style=for-the-badge&labelColor=0d1117)](https://github.com/TeamBitChord/BitChord/releases)
 [![License](https://img.shields.io/github/license/TeamBitChord/BitChord?style=for-the-badge&labelColor=0d1117)](https://github.com/TeamBitChord/BitChord/blob/main/LICENSE)
 [![Downloads](https://img.shields.io/github/downloads/TeamBitChord/BitChord/total?style=for-the-badge&labelColor=0d1117)](https://github.com/TeamBitChord/BitChord/releases)
