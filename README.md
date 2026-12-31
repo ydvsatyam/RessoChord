@@ -9,12 +9,13 @@
 ### Vertical Feed Music Player for YouTube Music
 
 [![License: GPL v3](https://img.shields.io/github/license/ydvsatyam/RessoChord?style=for-the-badge&labelColor=0d1117)](LICENSE)
+[![Releases](https://img.shields.io/github/v/release/ydvsatyam/RessoChord?include_prereleases&style=for-the-badge&labelColor=0d1117)](https://github.com/ydvsatyam/RessoChord/releases)
 [![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white&labelColor=0d1117)](#build-from-source)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white&labelColor=0d1117)](#build-from-source)
 
 <br/>
 
-[**Preview**](#preview) · [**Features**](#features) · [**Build from Source**](#build-from-source) · [**License**](#license)
+[**Preview**](#preview) · [**Download**](#download) · [**Features**](#features) · [**Build from Source**](#build-from-source) · [**License**](#license)
 
 </div>
 
@@ -24,9 +25,30 @@
 
 <h2><a id="preview"></a>Preview</h2>
 
-<img src="docs/resso_player_preview.jpg" alt="RessoChord Feed Player Preview" width="320" />
+<table>
+  <tr>
+    <td align="center">
+      <img src="docs/resso_player_preview.jpg" alt="RessoChord Feed Player" width="240" /><br/>
+      <sub><b>Vertical Feed &amp; Synced Lyrics</b></sub>
+    </td>
+    <td align="center">
+      <img src="docs/resso_player_paused.jpg" alt="RessoChord Paused State" width="240" /><br/>
+      <sub><b>Daily Mix &amp; Playback Controls</b></sub>
+    </td>
+    <td align="center">
+      <img src="docs/resso_player_queue.jpg" alt="RessoChord Up Next Queue" width="240" /><br/>
+      <sub><b>Up Next Queue Sheet</b></sub>
+    </td>
+  </tr>
+</table>
 
 </div>
+
+---
+
+## <a id="download"></a>Download
+
+Grab the latest APK from the [**Releases**](https://github.com/ydvsatyam/RessoChord/releases) page.
 
 ---
 
