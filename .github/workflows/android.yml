@@ -21,18 +21,36 @@ jobs:
         cache: gradle
 
     - name: Setup Secrets (Keystore & local.properties)
+      env:
+        KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
       run: |
         echo "LASTFM_API_KEY=${{ secrets.LASTFM_API_KEY }}" > local.properties
         echo "LASTFM_SECRET=${{ secrets.LASTFM_SECRET }}" >> local.properties
         echo "LISTEN_TOGETHER_SERVER=${{ secrets.LISTEN_TOGETHER_SERVER }}" >> local.properties
         echo "ADDON_AUTH_SERVER=${{ secrets.ADDON_AUTH_SERVER }}" >> local.properties
 
-        echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > bitchord-release.jks
+        if [ -n "$KEYSTORE_BASE64" ]; then
+          echo "$KEYSTORE_BASE64" | base64 -d > ressochord-release.jks
+          STORE_PASS="$KEYSTORE_PASSWORD"
+          ALIAS="$KEY_ALIAS"
+          KEY_PASS="$KEY_PASSWORD"
+        else
+          STORE_PASS="ressochord"
+          ALIAS="ressochord"
+          KEY_PASS="ressochord"
+          keytool -genkeypair -v -keystore ressochord-release.jks \
+            -storetype PKCS12 -keyalg RSA -keysize 2048 -validity 10000 \
+            -alias "$ALIAS" -storepass "$STORE_PASS" -keypass "$KEY_PASS" \
+            -dname "CN=RessoChord, O=RessoChord, C=US"
+        fi
         {
-          echo "storeFile=bitchord-release.jks"
-          echo "storePassword=${{ secrets.KEYSTORE_PASSWORD }}"
-          echo "keyAlias=${{ secrets.KEY_ALIAS }}"
-          echo "keyPassword=${{ secrets.KEY_PASSWORD }}"
+          echo "storeFile=ressochord-release.jks"
+          echo "storePassword=$STORE_PASS"
+          echo "keyAlias=$ALIAS"
+          echo "keyPassword=$KEY_PASS"
         } > keystore.properties
 
     - name: Grant execute permission for gradlew
